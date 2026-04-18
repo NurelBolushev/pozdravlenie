@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С днём рождения, Гемей! 🎂</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Pacifico&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff9ecd, #c39cff, #a0e9ff);
+            font-family: 'Comic Neue', cursive;
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .container {
+            z-index: 10;
+            max-width: 90%;
+        }
+        
+        h1 {
+            font-size: 4.5rem;
+            margin: 0;
+            text-shadow: 0 0 20px rgba(255,255,255,0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .subtitle {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.8rem;
+            margin: 10px 0 30px;
+            opacity: 0.95;
+        }
+        
+        .cake {
+            font-size: 8rem;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+        
+        .message {
+            font-size: 1.6rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            background: rgba(255,255,255,0.2);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        button {
+            background: #ff6bcb;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255,107,203,0.4);
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            transform: scale(1.1) rotate(5deg);
+            background: #ff4da6;
+        }
+        
+        .balloons {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #fff; }
+            to { text-shadow: 0 0 40px #ff9ecd, 0 0 60px #c39cff; }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confetti" class="balloons"></canvas>
+    
+    <div class="container">
+        <div class="cake">🎂</div>
+        <h1>С днём рождения, Гемей!</h1>
+        <p class="subtitle">Тебе сегодня 13! 🎈✨</p>
+        
+        <div class="message">
+            Дорогая Гемей! ❤️<br><br>
+            Пусть этот год станет самым ярким и волшебным в твоей жизни! <br>
+            Желаю тебе океан улыбок, кучу крутых приключений, верных подруг и чтобы все мечты сбывались быстрее, чем ты успеешь загадать их на свечках.<br><br>
+            Оставайся такой же солнечной, доброй и невероятно классной! 🌸<br>
+            Ты — настоящая звёздочка, и сегодня весь мир светится только для тебя.<br><br>
+            С любовью и самыми тёплыми объятиями 💕
+        </div>
+        
+        <button onclick="launchMoreConfetti()">Ещё конфетти! 🎉</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        // Запуск конфетти при загрузке
+        function launchConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+        
+        function launchMoreConfetti() {
+            confetti({
+                particleCount: 300,
+                spread: 100,
+                origin: { y: 0.7 }
+            });
+        }
+        
+        // Автоматический запуск
+        setTimeout(() => {
+            launchConfetti();
+        }, 500);
+        
+        // Повтор каждые 3 секунды немного
+        setInterval(() => {
+            confetti({
+                particleCount: 80,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 }
+            });
+            confetti({
+                particleCount: 80,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 }
+            });
+        }, 3000);
+        
+        // Клик по экрану — тоже конфетти
+        document.addEventListener('click', function(e) {
+            confetti({
+                particleCount: 50,
+                spread: 60,
+                origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }
+            });
+        });
+    </script>
+</body>
+</html>
